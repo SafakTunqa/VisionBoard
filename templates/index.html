@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerçek Zamanlı Ekran Tarayıcı</title>
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <script src="https://docs.opencv.org/4.10.0/opencv.js" async></script>
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="side-panel side-panel-left">
+            <h1 class="app-title">Ekran Tarayıcı</h1>
+
+            <div class="mini-tv">
+                <span class="mini-tv-label">Canlı Önizleme</span>
+                <div class="mini-tv-frame">
+                    <video id="videoFeed" class="mini-tv-screen" playsinline muted></video>
+                </div>
+                <div class="mini-tv-stand"></div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">Taramayı Başlat</button>
+                <button id="stopBtn" class="btn btn-danger" disabled>Taramayı Durdur</button>
+                <button id="clearBtn" class="btn btn-secondary">Tahtayı Temizle</button>
+            </div>
+            <div id="status" class="status-idle">Beklemede...</div>
+
+            <div id="metrics" class="metrics">
+                <div class="metrics-title">Anlık Parametreler</div>
+                <div id="metrics-text" class="metrics-text">—</div>
+                <div class="metrics-title" style="margin-top:10px">Son Eşleşmeler</div>
+                <div id="matchLog" class="match-log"></div>
+            </div>
+        </aside>
+
+        <main class="main-content" 
+              data-repo-path="{{ repository_path }}"
+              data-worker-path="{% static 'js/scanner.worker.js' %}"
+        >
+            <div class="board-viewport">
+                <div id="board-container">
+                    <div id="board"></div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="side-panel side-panel-right">
+            <div class="side-panel-accent"></div>
+        </aside>
+    </div>
+
+    <canvas id="canvasFrame" hidden></canvas>
+
+    {{ image_list|json_script:"image-list" }}
+
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
