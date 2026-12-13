@@ -130,4 +130,4 @@
     Tarayıcınızı açın ve `http://127.0.0.1:8000` adresine gidin.
 
 ---
-*Created by [Your Name] / [İsminiz] tarafından oluşturulmuştur.*
+**Developer / Geliştirici** · [Şafak Kaçmaz](https://github.com/SafakTunqa)
